@@ -15,6 +15,9 @@ This changelog will be based on the syntax provided by [keep a changelog](https:
 
 ## [Unreleased] - TBD
 
+### Added
+- A flag for every world-map country on the home page, from flag-icons 7.8.0 (MIT). A code with no file shows a badge. Other maps do not use these flags.
+
 ### Planned
 - Authentication
   - Local

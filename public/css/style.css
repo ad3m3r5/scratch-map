@@ -364,6 +364,27 @@ html, body {
   }
 }
 
+.flag {
+  display: inline-block;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.flag img {
+  display: block;
+}
+
+.flag-code {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 3px;
+  border: 1px solid #888;
+  border-radius: 3px;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+
 /* SweetAlert2 */
 .swal2-popup.swal2-toast.swal2-show {
   top: 65px !important;
