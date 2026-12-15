@@ -2,7 +2,9 @@ import fs from 'fs';
 import path from "path";
 import validator from 'validator';
 
-import { validTypes, getConnection } from '../utils/database.js';
+import { writeBackup } from '../utils/backup.js';
+import { validTypes, getConnection, getDatabaseFile } from '../utils/database.js';
+import { isPlausibleYear, yearRangeMessage } from '../utils/years.js';
 
 const maxURLLength = 1024;
 const validatorURLOptions = {
@@ -111,12 +113,14 @@ export const postScratch = (async (req, res, next) => {
   } else if (req.body.code.length < 1 || req.body.code.length > 3) {
     // country/state code length
     return res.status(422).json({ status: 422, message: 'Invalid code length' });
-  } else if (req.body.year.length > 5) {
+  } else if (req.body.year.length > 4) {
     // year length
     return res.status(422).json({ status: 422, message: 'Invalid year length' });
   } else if (req.body.year.length > 0 && !isValidYear(req.body.year)) {
     // year only contains numbers
     return res.status(422).json({ status: 422, message: 'Invalid year' });
+  } else if (req.body.year.length > 0 && !isPlausibleYear(req.body.year)) {
+    return res.status(422).json({ status: 422, message: yearRangeMessage() });
   } else if (req.body.url.length > maxURLLength) {
     // url length
     return res.status(422).json({ status: 422, message: 'Invalid url length' });
@@ -165,6 +169,7 @@ export const postScratch = (async (req, res, next) => {
       let objectIndex = scratched[req.body.type].findIndex(x => x.code == req.body.code.toUpperCase());
 
       if (objectIndex > -1) {
+        writeBackup(getDatabaseFile());
         scratched[req.body.type].splice(objectIndex, 1);
 
         getConnection().data.scratched = scratched;

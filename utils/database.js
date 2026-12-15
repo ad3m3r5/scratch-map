@@ -2,7 +2,12 @@ import fs from 'fs';
 import path from "path";
 import { JSONFileSyncPreset } from 'lowdb/node'
 
+import { backupIfStale } from './backup.js';
+
 let db;
+let dbPath;
+
+export const getDatabaseFile = () => dbPath;
 
 const defaultData = {
   version: "1.2",
@@ -23,6 +28,7 @@ export const createConnection = async () => {
   }
 
   const dbFile = path.join(global.DATA_DIR, '/db.json');
+  dbPath = dbFile;
 
   db = JSONFileSyncPreset(dbFile, defaultData);
 
@@ -35,6 +41,7 @@ export const createConnection = async () => {
   updateDBMaps();
 
   db.write();
+  backupIfStale(dbFile);
 };
 
 export const getConnection = () => db;

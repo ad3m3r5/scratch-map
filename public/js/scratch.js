@@ -90,9 +90,9 @@ async function clickObject(e) {
       preConfirm: () => {
         let year = document.getElementById('swal2-input-1').value.trim();
         let url = document.getElementById('swal2-input-2').value.trim();
-        if ((year.length > 0 && !isValidYear(year)) || year.length > 5) {
+        if ((year.length > 0 && !isValidYear(year)) || year.length > 4) {
           Swal.showValidationMessage(
-            `Invalid Year - must be a number and less than 6 characters.`
+            `Invalid Year - must be a number from 1900 through ten years from now, and at most 4 digits.`
           )
         } else if ((url.length > 0 && !validator.isURL(url, validatorURLOptions)) || url.length > maxURLLength) {
           Swal.showValidationMessage(
@@ -134,9 +134,9 @@ async function clickObject(e) {
       preConfirm: () => {
         let year = document.getElementById('swal2-input-1').value.trim();
         let url = document.getElementById('swal2-input-2').value.trim();
-        if ((year.length > 0 && !isValidYear(year)) || year.length > 5) {
+        if ((year.length > 0 && !isValidYear(year)) || year.length > 4) {
           Swal.showValidationMessage(
-            `Invalid Year - must be a number and less than 6 characters.`
+            `Invalid Year - must be a number from 1900 through ten years from now, and at most 4 digits.`
           )
         } else if ((url.length > 0 && !validator.isURL(url, validatorURLOptions)) || url.length > maxURLLength) {
           Swal.showValidationMessage(
@@ -165,6 +165,21 @@ async function clickObject(e) {
       title: 'An unknown error has occurred'
     });
   } else if (saResponse.isConfirmed) {
+    if (keepScratched === false) {
+      const confirmed = await Swal.fire({
+        title: 'Remove country?',
+        text: 'Remove this country? The saved year and photo link will be deleted.',
+        icon: 'warning',
+        target: getPopupTarget(),
+        showCancelButton: true,
+        confirmButtonText: 'Remove',
+        cancelButtonText: 'Cancel',
+        confirmButtonColor: '#f54b38',
+        focusCancel: true
+      });
+      if (!confirmed.isConfirmed) return;
+    }
+
     const rawResponse = await fetch('/scratch', {
       method: 'POST',
       headers: {

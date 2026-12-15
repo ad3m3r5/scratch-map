@@ -15,6 +15,11 @@ This changelog will be based on the syntax provided by [keep a changelog](https:
 
 ## [Unreleased] - TBD
 
+### Fixed
+- A year must be from 1900 through ten years after the current year, and at most four digits.
+- Unchecking Scratched asks before the country, year, and photo link are deleted.
+- `db.json` is copied before that delete and about once a day. `BACKUP_KEEP` (default 10) drops older copies.
+
 ### Planned
 - Authentication
   - Local

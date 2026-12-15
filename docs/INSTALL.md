@@ -25,6 +25,10 @@
     - (optional) log level for console output
     - DEFAULT: `INFO`
     - OPTIONS: `INFO`, `DEBUG`
+  - `process.env.BACKUP_KEEP`
+    - (optional) how many `db.json.bak-*` copies to keep in `DATA_DIR`
+    - A copy is written before a country is removed, and again when the newest copy is more than a day old
+    - DEFAULT: `10`
   - `process.env.ENABLE_SHARE`
     - (optional) enables/disables view-only `/view` routes for maps
     - DEFAULT: `false`
