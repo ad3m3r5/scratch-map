@@ -1,4 +1,5 @@
 extends layout
+include includes/flag
 
 block content
 
@@ -42,7 +43,10 @@ block content
                   th Link
                 each val in scratchedLists[validTypes[i]]
                   tr
-                    td #{val.name}
+                    td
+                      if validTypes[i] == 'world'
+                        +flag(val.code)
+                      | #{val.name}
                     td #{val.year}
                     td
                       a(href!=val.url target='_blank') !{val.url}
@@ -71,7 +75,10 @@ block content
                       th Link
                     each val in scratchedLists[validTypes[i+1]]
                       tr
-                        td #{val.name}
+                        td
+                          if validTypes[i+1] == 'world'
+                            +flag(val.code)
+                          | #{val.name}
                         td #{val.year}
                         td
                           a(href!=val.url target='_blank') !{val.url}

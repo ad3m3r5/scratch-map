@@ -1,0 +1,7 @@
+mixin flag(code)
+  - const src = flagSrc(code)
+  span.flag(aria-hidden="true")
+    if src
+      img(src=src alt="" width="24" height="16" decoding="async")
+    else
+      span.flag-code= code

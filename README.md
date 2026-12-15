@@ -87,3 +87,5 @@
 ### Icons
 - Share
   - Source: https://upload.wikimedia.org/wikipedia/commons/5/58/Sharethis-grey.svg
+- Country flags
+  - [flag-icons](https://github.com/lipis/flag-icons) 7.8.0, MIT. See `public/images/flags/LICENSE`.
