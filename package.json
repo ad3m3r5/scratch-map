@@ -8,7 +8,8 @@
   "license": "AGPL-3.0",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon --verbose server.js"
+    "dev": "nodemon --verbose server.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "dotenv": "^16.6.1",
